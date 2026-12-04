@@ -1,11 +1,11 @@
 :root {
 	/*
 	 * Tonal text scale for dark (navy) sections -- same hue family as
-	 * the navy background (#0a2243) and teal accent (#56efbd), a blend
+	 * the navy background (#592720) and teal accent (#56efbd), a blend
 	 * at hue ~184deg, rather than achromatic white-at-reduced-opacity.
 	 * Each step's lightness was solved to match the exact WCAG contrast
 	 * ratio of the rgba(255,255,255,X) value it replaces, against
-	 * #0a2243, so legibility doesn't regress -- only the hue changes,
+	 * #592720, so legibility doesn't regress -- only the hue changes,
 	 * from gray to a muted slate-teal consistent with the brand pair.
 	 */
 	/* For the biggest, brightest text (hero wordmark, stat numbers) --
@@ -14,7 +14,7 @@
 	   being a neutral escape hatch from it. Still 11.55:1 on navy
 	   (comfortably above white's own 15.88:1), so it reads as "bright"
 	   on large bold type, just visibly tinted rather than neutral. */
-	--tone-0: #bce3e6;
+	--tone-0: #ffc9d9;
 	/* Primary body copy on dark sections (.whitetext) -- sits between
 	   --tone-0 (reserved for the logo/wordmark/stat numbers) and
 	   --tone-1 (secondary metadata like .exp-dates), preserving the
@@ -22,10 +22,10 @@
 	   dimmer detail text, just shifted from plain white into the same
 	   tonal family. Slightly less saturated than --tone-0 since it's
 	   read continuously across paragraphs, not just a few bold words. */
-	--tone-body: #b6d7da;
+	--tone-body: #fee3e7;
 	--tone-1: #a9ced1; /* was rgba(255,255,255,0.75) -- 9.40:1 on navy */
 	--tone-2: #97c4c7; /* was rgba(255,255,255,0.70) -- 8.35:1 on navy */
-	--tone-3: #74b0b4; /* was rgba(255,255,255,0.60) -- 6.49:1 on navy */
+	--tone-3: #dcbabf; /* was rgba(255,255,255,0.60) -- 6.49:1 on navy */
 	--tone-4: #62a5aa; /* was rgba(255,255,255,0.55) -- 5.68:1 on navy */
 	--tone-5: #569a9f; /* was rgba(255,255,255,0.50) -- 4.93:1 on navy */
 }
@@ -50,7 +50,7 @@ body {
 	left: 0;
 	z-index: 10000;
 	background-color: #56efbd;
-	color: #0a2243;
+	color: #592720;
 	font-family: 'Josefin Sans', sans-serif;
 	font-weight: 600;
 	padding: 0.75rem 1.25rem;
@@ -233,12 +233,12 @@ h7 {
 	color: #ffffff !important;
 }
 .navbar-custom-bg {
-	background-color: #0A2243;
+	background-color: #592720;
 }
 @media (max-width: 991.98px) {
 	.navbar-collapse.show,
 	.navbar-collapse.collapsing {
-		background-color: #0a2243;
+		background-color: #592720;
 		margin: 0 -1rem;
 		padding: 0.5rem 1rem 1rem;
 		box-shadow: 0 24px 20px -8px rgba(0, 0, 0, 0.3);
@@ -256,7 +256,7 @@ h7 {
 	border-top: 1px solid #625079 !important;
 }
 .dropdown-menu {
-	background-color: #0a2243;
+	background-color: #592720;
 	box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
 }
 div.vspacehalfem {
@@ -613,7 +613,7 @@ h3.case-subheading {
 	font-family: "Source Sans 3", sans-serif;
 	font-size: 1.2rem;
 	font-weight: 400;
-	color: #0a2243;
+	color: #592720;
 	margin: 0;
 }
 .case-content img {
@@ -698,7 +698,7 @@ h3.case-subheading {
 	font-size: 0.85rem;
 	text-transform: uppercase;
 	letter-spacing: 0.03em;
-	background-color: #0a2243;
+	background-color: #592720;
 	color: #ffffff;
 	white-space: nowrap;
 }
@@ -727,7 +727,7 @@ h3.case-subheading {
 }
 .conversation-flow-step .flow-step-number {
 	font-weight: 700;
-	color: #0a2243;
+	color: #592720;
 	flex: 0 0 auto;
 }
 .conversation-flow-step p {
@@ -990,7 +990,7 @@ div.whitediv {
 }
 
 div.navydiv {
-	background-color:#0a2243;
+	background-color:#592720;
 }
 main, footer,
 div.whitediv, div.navydiv {
@@ -1027,7 +1027,7 @@ img {
 }
 footer {
     text-align: center;
-	background-color: #0a2243;
+	background-color: #592720;
 	color: var(--tone-body);
 	font-family: "Fraunces", serif;
 	font-optical-sizing: auto;
@@ -1060,7 +1060,7 @@ footer {
 	color: var(--tone-body);
 }
 #navytext {
-	color:#0a2243;
+	color:#592720;
 }
 #orangetext{
 	color: #56efbd;
@@ -1078,7 +1078,7 @@ footer {
 	color: #FFFAF0;
 }
 .btn-primary, .btn-primary:visited {
-    background-color: #0a2243 !important;
+    background-color: #592720 !important;
 	font-family: 'Josefin Sans', sans-serif;
 	font-weight: 600;
 	font-style: normal;
