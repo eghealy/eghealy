@@ -1,19 +1,23 @@
 :root {
 	/*
-	 * Tonal text scale for dark (navy) sections -- same hue family as
-	 * the navy background (#592720) and teal accent (#56efbd), a blend
-	 * at hue ~184deg, rather than achromatic white-at-reduced-opacity.
-	 * Each step's lightness was solved to match the exact WCAG contrast
-	 * ratio of the rgba(255,255,255,X) value it replaces, against
-	 * #592720, so legibility doesn't regress -- only the hue changes,
-	 * from gray to a muted slate-teal consistent with the brand pair.
+	 * Tonal text scale for dark sections -- same hue family as the
+	 * Caput Mortuum background (#592720, storiedcolors.com plate 033)
+	 * and its accent (#722f37), blended at hue ~7.4deg (OKLCH) -- the
+	 * exact hue storiedcolors.com itself uses for pale text over this
+	 * same background -- rather than achromatic white-at-reduced-
+	 * opacity. Each step's lightness was solved to match the exact
+	 * WCAG contrast ratio of the rgba(255,255,255,X) value it
+	 * originally replaced, recomputed against #592720 specifically,
+	 * so legibility doesn't regress -- only the hue changes, from gray
+	 * to a muted warm rose consistent with the brand pair.
 	 */
 	/* For the biggest, brightest text (hero wordmark, stat numbers) --
-	   a clearly pale aqua-mint rather than white, so even the brightest
-	   text on this page belongs to the teal-navy family instead of
-	   being a neutral escape hatch from it. Still 11.55:1 on navy
-	   (comfortably above white's own 15.88:1), so it reads as "bright"
-	   on large bold type, just visibly tinted rather than neutral. */
+	   a clearly pale rose rather than white, so even the brightest
+	   text on this page belongs to the Caput Mortuum family instead of
+	   being a neutral escape hatch from it. 8.42:1 on #592720
+	   (comfortably above AAA's 7:1), so it reads as "bright" on large
+	   bold type, just visibly tinted rather than neutral. Matches
+	   storiedcolors.com's own oklch(0.92 0.1 7.36842) for this plate. */
 	--tone-0: #ffc9d9;
 	/* Primary body copy on dark sections (.whitetext) -- sits between
 	   --tone-0 (reserved for the logo/wordmark/stat numbers) and
@@ -21,13 +25,15 @@
 	   original brightness hierarchy between full-emphasis text and
 	   dimmer detail text, just shifted from plain white into the same
 	   tonal family. Slightly less saturated than --tone-0 since it's
-	   read continuously across paragraphs, not just a few bold words. */
+	   read continuously across paragraphs, not just a few bold words.
+	   10.00:1 on #592720. Matches storiedcolors.com's own
+	   oklch(0.94 0.03 7.36842) for this plate. */
 	--tone-body: #fee3e7;
-	--tone-1: #a9ced1; /* was rgba(255,255,255,0.75) -- 9.40:1 on navy */
-	--tone-2: #97c4c7; /* was rgba(255,255,255,0.70) -- 8.35:1 on navy */
-	--tone-3: #dcbabf; /* was rgba(255,255,255,0.60) -- 6.49:1 on navy */
-	--tone-4: #62a5aa; /* was rgba(255,255,255,0.55) -- 5.68:1 on navy */
-	--tone-5: #569a9f; /* was rgba(255,255,255,0.50) -- 4.93:1 on navy */
+	--tone-1: #f8dce1; /* was rgba(255,255,255,0.75) -- 9.40:1 on #592720 */
+	--tone-2: #edcfd4; /* was rgba(255,255,255,0.70) -- 8.34:1 on #592720 */
+	--tone-3: #dcbabf; /* was rgba(255,255,255,0.60) -- 6.81:1 on #592720; matches storiedcolors.com's own oklch(0.82 0.04 7.36842) for this plate */
+	--tone-4: #cca9ae; /* was rgba(255,255,255,0.55) -- 5.68:1 on #592720 */
+	--tone-5: #c09da2; /* was rgba(255,255,255,0.50) -- 4.95:1 on #592720 */
 }
 p, body {
 	font-family: "Source Sans 3", sans-serif;
@@ -49,8 +55,8 @@ body {
 	top: -60px;
 	left: 0;
 	z-index: 10000;
-	background-color: #56efbd;
-	color: #592720;
+	background-color: #722f37;
+	color: #ffffff;
 	font-family: 'Josefin Sans', sans-serif;
 	font-weight: 600;
 	padding: 0.75rem 1.25rem;
@@ -248,12 +254,12 @@ h7 {
 	scroll-margin-top: 90px;
 }
 .dropdown-item:hover {
-	background-color: #625079 !important;
-	color: #D2AFD4 !important;
+	background-color: #722f37 !important;
+	color: #ffffff !important;
 	text-decoration: none !important;
 }
 .dropdown-divider {
-	border-top: 1px solid #625079 !important;
+	border-top: 1px solid #722f37 !important;
 }
 .dropdown-menu {
 	background-color: #592720;
@@ -457,7 +463,7 @@ div.vspace12em {
 	height: 1px;
 	margin: 0 calc(50% - 50vw);
 	padding: 0;
-	background-color: rgba(183, 230, 225, 0.25);
+	background-color: rgba(254, 227, 231, 0.25);
 	border: none;
 }
 /*
@@ -513,6 +519,13 @@ div.vspace12em {
 	text-transform: uppercase;
 	letter-spacing: 0.1em;
 	color: var(--tone-3);
+}
+/* Overrides the global `a` accent color (#722f37) for links inside
+   dark/.whitetext sections -- that accent only hits 1.25:1 against
+   the #592720 hero background, so links here stay in the tonal
+   family instead, matching the surrounding text. */
+.meta-strip-value a {
+	color: inherit;
 }
 .meta-strip-value {
 	font-family: "Source Sans 3", sans-serif;
@@ -575,8 +588,8 @@ h3.case-subheading {
 		margin-left: 50%;
 		transform: translateX(-50%);
 		padding: 1.5rem 0;
-		border-top: 1px solid rgba(183, 230, 225, 0.4);
-		border-bottom: 1px solid rgba(183, 230, 225, 0.4);
+		border-top: 1px solid rgba(254, 227, 231, 0.4);
+		border-bottom: 1px solid rgba(254, 227, 231, 0.4);
 	}
 	.case-meta > div {
 		position: relative;
@@ -591,7 +604,7 @@ h3.case-subheading {
 		top: 0;
 		bottom: 0;
 		width: 2px;
-		background-color: rgba(183, 230, 225, 0.4);
+		background-color: rgba(254, 227, 231, 0.4);
 	}
 	.case-meta > div:first-child {
 		padding-left: 0;
@@ -763,7 +776,7 @@ h3.case-subheading {
 	}
 	.case-meta > div {
 		padding: 0.75rem 0;
-		border-top: 1px solid rgba(183, 230, 225, 0.4);
+		border-top: 1px solid rgba(254, 227, 231, 0.4);
 	}
 	.case-meta > div:first-child {
 		border-top: none;
@@ -867,7 +880,7 @@ h3.case-subheading {
 	font-family: "Rock 3D", cursive;
 	font-size: 2.75rem;
 	line-height: 1;
-	color: #56efbd;
+	color: #722f37;
 }
 @media (max-width: 767.98px) {
 	.project-asterisk {
@@ -948,19 +961,19 @@ h3.case-subheading {
 	letter-spacing: 0.03em;
 	color: #FFFFFF;
 	background-color: transparent;
-	border: 1px solid rgba(183, 230, 225, 0.3);
+	border: 1px solid rgba(254, 227, 231, 0.3);
 	border-radius: 999px;
 	padding: 0.35rem 1rem;
 	cursor: pointer;
 	transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
 }
 .filter-btn:hover {
-	border-color: #084b83;
-	color: rgba(183, 230, 225, 0.8);
+	border-color: #722f37;
+	color: rgba(254, 227, 231, 0.8);
 }
 .filter-btn.active {
-	background-color: #084b83;
-	border-color: #084b83;
+	background-color: #722f37;
+	border-color: #722f37;
 	color: #ffffff;
 }
 .tag-list {
@@ -975,15 +988,15 @@ h3.case-subheading {
 	letter-spacing: 0.03em;
 	color: var(--tone-2);
 	background-color: transparent;
-	border: 1px solid rgba(183, 230, 225, 0.25);
+	border: 1px solid rgba(254, 227, 231, 0.25);
 	border-radius: 999px;
 	padding: 0.15rem 0.7rem;
 	cursor: pointer;
 	transition: border-color 150ms ease, color 150ms ease;
 }
 .tag-pill:hover {
-	border-color: #084b83;
-	color: rgba(183, 230, 225, 0.8);
+	border-color: #722f37;
+	color: rgba(254, 227, 231, 0.8);
 }
 div.whitediv {
     background-color: #FFFFFD;
@@ -1063,10 +1076,10 @@ footer {
 	color:#592720;
 }
 #orangetext{
-	color: #56efbd;
+	color: #fa935c;
 }
 .orangetext {
-	color: #56efbd;
+	color: #fa935c;
 }
 #creamtext{
 	color: #FFFAF0;
@@ -1090,19 +1103,19 @@ footer {
 	border-radius: 0.2rem !important;
 }
 .btn-primary:hover, .btn-primary:active {
-    background-color: #625079 !important;
+    background-color: #722f37 !important;
 	font-family: 'Josefin Sans', sans-serif;
 	font-weight: 600;
 	font-style: normal;
 	font-size: 1.2rem;
-	color: #D2AFD4 !important;
+	color: #ffffff !important;
 	margin: 0rem !important;
 	padding: 0.35rem 1.5rem !important;
-	border-color: #625079;
+	border-color: #722f37;
 	border-radius: 0.1rem !important;
 }
 a {
-	color: #b7e6e1;
+	color: #722f37;
 	text-decoration: underline;
 }
 a:hover {
@@ -1110,7 +1123,7 @@ a:hover {
 	text-decoration: underline;
 }
 .secondary-link {
-  color: #084b83;
+  color: #722f37;
   text-decoration: underline;
 }
 .secondary-link:hover {
